@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d32f2f">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <title>소화기 점검</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background: #f4f5f7; color: #1a1a1a;
+      min-height: 100vh; min-height: 100dvh;
+      display: flex; flex-direction: column;
+    }
+    #badge {
+      position: sticky; top: 0; z-index: 10;
+      background: #fff3cd; color: #7a5b00; text-align: center;
+      padding: 10px 12px; font-size: 14px; font-weight: 600;
+    }
+    .hidden { display: none; }
+    #app { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .card {
+      background: #fff; border-radius: 20px; box-shadow: 0 6px 24px rgba(0,0,0,.08);
+      padding: 28px 22px; width: 100%; max-width: 440px; text-align: center;
+    }
+    .big-icon { font-size: 64px; line-height: 1; margin-bottom: 10px; }
+    .title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .sub { font-size: 14px; color: #666; line-height: 1.5; }
+    .loc { font-size: 23px; font-weight: 800; color: #111; margin-bottom: 10px; word-break: keep-all; line-height: 1.35; }
+    .who { font-size: 15px; color: #444; margin-bottom: 22px; }
+    .who a { color: #1565c0; margin-left: 8px; text-decoration: none; }
+    .btn-confirm {
+      width: 100%; padding: 20px; font-size: 21px; font-weight: 800; color: #fff;
+      background: #2e7d32; border: none; border-radius: 14px; cursor: pointer;
+    }
+    .btn-confirm:active { background: #1b5e20; }
+    .btn-text { margin-top: 16px; background: none; border: none; color: #888; font-size: 14px; text-decoration: underline; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    .pick { padding: 17px; font-size: 17px; font-weight: 600; background: #f0f2f5; border: 1.5px solid #e2e5ea; border-radius: 12px; cursor: pointer; }
+    .pick:active { background: #e3f2fd; border-color: #1565c0; }
+    .input { width: 100%; padding: 16px; font-size: 20px; border: 1.5px solid #ccc; border-radius: 12px; margin: 16px 0; text-align: center; letter-spacing: 3px; }
+    .card.ok .big-icon, .card.ok .title { color: #2e7d32; }
+    .card.dup .title { color: #b8860b; }
+    .card.err .title { color: #c62828; }
+    .card.queued .title { color: #555; }
+  </style>
+</head>
+<body>
+  <div id="badge" class="hidden"></div>
+  <main id="app"><div class="card"><div class="sub">로딩 중…</div></div></main>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
