@@ -4,6 +4,8 @@
   var BACKEND = (window.APP_CONFIG || {}).BACKEND_URL;
   var INSPECTOR_KEY = 'sohwagi_inspector';
   var QUEUE_KEY = 'sohwagi_queue';
+  var GATE_KEY = 'sohwagi_gate';
+  var GATE_PASSWORD = String((window.APP_CONFIG || {}).GATE_PASSWORD || '2277');
 
   function $(s) { return document.querySelector(s); }
   function render(html) { $('#app').innerHTML = html; }
@@ -164,8 +166,30 @@
     });
   }
 
+  // ---------- 비밀번호 게이트 ----------
+  // 공개 장소 소화기의 QR 을 아무나 찍어 점검 데이터를 보내는 것을 막는 1차 잠금.
+  // 한 번 통과하면 이 브라우저에는 다시 묻지 않는다(localStorage).
+  function screenGate(onPass) {
+    render('<div class="card">' +
+      '<div class="big-icon">🔒</div>' +
+      '<div class="title">점검 시작</div>' +
+      '<div class="sub">비밀번호를 입력하세요</div>' +
+      '<input id="gate" class="input" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="••••">' +
+      '<button id="gate-go" class="btn-confirm">확인</button>' +
+      '<div id="gate-err" class="sub" style="color:#c62828;margin-top:12px"></div>' +
+    '</div>');
+    var input = $('#gate');
+    function submit() {
+      if ((input.value || '').trim() === GATE_PASSWORD) { onPass(); }
+      else { $('#gate-err').textContent = '비밀번호가 올바르지 않습니다'; input.value = ''; input.focus(); }
+    }
+    $('#gate-go').addEventListener('click', submit);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+    input.focus();
+  }
+
   // ---------- main ----------
-  function main() {
+  function runApp() {
     renderBadge();
     flushQueue();
     if (!BACKEND || BACKEND.indexOf('script.google.com') < 0) {
@@ -175,6 +199,11 @@
     var id = new URLSearchParams(location.search).get('id');
     if (!id) { screenFallback(); return; }
     showConfirm(id);
+  }
+
+  function main() {
+    if (localStorage.getItem(GATE_KEY) === '1') { runApp(); return; }
+    screenGate(function () { localStorage.setItem(GATE_KEY, '1'); runApp(); });
   }
 
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') flushQueue(); });
