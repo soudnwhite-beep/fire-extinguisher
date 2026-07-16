@@ -1,6 +1,6 @@
 // 서비스워커 — 페이지 셸 캐싱(신호 약한 지하/기계실에서도 화면이 뜨게)
 // 백엔드(script.google.com) 호출은 캐시하지 않고 항상 네트워크로 보낸다.
-var CACHE = 'sohwagi-v3';
+var CACHE = 'sohwagi-v4';
 var ASSETS = ['./', './index.html', './app.js', './config.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', function (e) {

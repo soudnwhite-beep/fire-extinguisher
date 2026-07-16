@@ -99,14 +99,17 @@
     if (!name) { ensurePickerThen(id); return; }
 
     screenMessage('🧯', '위치 확인 중…', '', '');
-    var locText = '';
+    var locText = '', kind = '';
     try {
       var r = await jsonp({ action: 'loc', id: id });
-      if (r && r.ok) { locText = r['관리번호'] || r['위치'] || ''; }
+      if (r && r.ok) { locText = r['관리번호'] || r['위치'] || ''; kind = r['설비구분'] || ''; }
       else { screenMessage('⚠️', '등록되지 않은 코드', '이 QR은 대장에 없습니다', 'err', backHome()); return; }
     } catch (e) { locText = ''; } // 오프라인이어도 확정은 가능(기록은 큐로)
 
+    var icon = kind === '소화전' ? '🚰' : '🧯';
     render('<div class="card">' +
+      '<div class="big-icon">' + icon + '</div>' +
+      (kind ? '<div class="sub">' + esc(kind) + ' 점검</div>' : '') +
       '<div class="loc">' + (locText ? esc(locText) : '(오프라인 — 위치 확인 불가)') + '</div>' +
       '<div class="who">점검자: <b>' + esc(name) + '</b> <a href="#" id="change">바꾸기</a></div>' +
       '<button id="confirm" class="btn-confirm">✅ 점검 확정</button>' +
