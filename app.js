@@ -62,7 +62,7 @@
       (actionsHtml || '') +
     '</div>');
   }
-  function scanAgain() { return '<div class="sub" style="margin-top:14px">다음 소화기의 QR을 스캔하세요</div>'; }
+  function scanAgain() { return '<div class="sub" style="margin-top:14px">다음 QR을 스캔하세요</div>'; }
   function backHome() { return '<button class="btn-text" onclick="location.href=\'./\'">처음으로</button>'; }
 
   var _inspectors = null;
@@ -89,7 +89,7 @@
   }
 
   async function ensurePickerThen(id) {
-    screenMessage('🧯', '명단 불러오는 중…', '', '');
+    screenMessage('⏳', '명단 불러오는 중…', '', '');
     await loadInspectors();
     screenPicker(id);
   }
@@ -98,7 +98,7 @@
     var name = localStorage.getItem(INSPECTOR_KEY);
     if (!name) { ensurePickerThen(id); return; }
 
-    screenMessage('🧯', '위치 확인 중…', '', '');
+    screenMessage('⏳', '위치 확인 중…', '', '');
     var locText = '', kind = '';
     try {
       var r = await jsonp({ action: 'loc', id: id });
