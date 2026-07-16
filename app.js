@@ -102,7 +102,17 @@
     var locText = '', kind = '';
     try {
       var r = await jsonp({ action: 'loc', id: id });
-      if (r && r.ok) { locText = r['관리번호'] || r['위치'] || ''; kind = r['설비구분'] || ''; }
+      if (r && r.ok) {
+        kind = r['설비구분'] || '';
+        if (kind === '소화전') {
+          // 소화전 관리번호(H-xxx)만으로는 위치를 알 수 없어 건물/층/위치를 조합해 표시
+          var place = [String(r['건물'] || '').trim(), String(r['층'] || '').trim()].filter(Boolean).join(' ');
+          locText = [place, String(r['위치'] || '').trim()].filter(Boolean).join(' / ');
+          if (r['관리번호']) locText += (locText ? ' · ' : '') + r['관리번호'];
+        } else {
+          locText = r['관리번호'] || r['위치'] || '';
+        }
+      }
       else { screenMessage('⚠️', '등록되지 않은 코드', '이 QR은 대장에 없습니다', 'err', backHome()); return; }
     } catch (e) { locText = ''; } // 오프라인이어도 확정은 가능(기록은 큐로)
 
